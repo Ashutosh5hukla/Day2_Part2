@@ -10,17 +10,19 @@ import java.util.ArrayList;
 public class Home {
     @GetMapping("/")
     public ArrayList<StudentModel> getStudent(){
-        StudentModel student1= new StudentModel(1,"Ashutosh","ashutosh02@gmail.com");
-        StudentModel student2=new StudentModel(2,"Ram","ram01@gmail.com");
-        StudentModel student3=new StudentModel(3,"Rohan","roham023@gmail.com");
-        StudentModel student4=new StudentModel(4,"Ravi","ravi03@gmail.com");
-        StudentModel student5=new StudentModel(5,"sham","sham34@gmail.com");
         ArrayList<StudentModel> list=new ArrayList<>();
-        list.add(student1);
-        list.add(student2);
-        list.add(student3);
-        list.add(student4);
-        list.add(student5);
+        int[] ids = {1, 2, 3, 4, 5};
+        String[] names = {"Ashutosh", "Ram", "Rohan", "Ravi", "Sham"};
+        String[] emails = {
+                "ashutosh02@gmail.com",
+                "ram01@gmail.com",
+                "roham023@gmail.com",
+                "ravi03@gmail.com",
+                "sham34@gmail.com"
+        };
+        for (int i = 0; i < ids.length; i++) {
+            list.add(new StudentModel(ids[i], names[i], emails[i]));
+        }
         return list;
     }
 }
